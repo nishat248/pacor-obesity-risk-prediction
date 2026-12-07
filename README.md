@@ -33,7 +33,21 @@ The research investigates how machine learning models perform across local and g
 7. Perform hypothetical lifestyle intervention simulations and generate personalized recommendations.
 8. Conduct fairness analysis, statistical testing, and feature ablation.
 
-## 2. Datasets
+## 2. Research Team
+
+This thesis research was conducted collaboratively by three students from the Department of Computer Science and Engineering, University of Asia Pacific.
+
+**Team Members:**
+
+1. Nishat Anjum
+2. Sharmin Sultana Annie
+3. Alif Mahmud Talha
+
+**Institution:** University of Asia Pacific (UAP)
+
+**Department:** Computer Science and Engineering (CSE)
+
+## 3. Datasets
 
 Two obesity-related datasets were used.
 
@@ -72,11 +86,11 @@ The final dataset contains 16 input features and one target variable with six ob
 
 BMI was excluded from the input features to avoid direct target leakage.
 
-## 3. Research Methodology
+## 4. Research Methodology
 
 The research follows six sequential stages.
 
-### 3.1 Data Preprocessing
+### 4.1 Data Preprocessing
 
 - Data cleaning and validation.
 - Column standardization.
@@ -85,7 +99,7 @@ The research follows six sequential stages.
 - Encoding and target harmonization.
 - Dataset preparation for model training.
 
-### 3.2 Model Training and Evaluation
+### 4.2 Model Training and Evaluation
 
 Five machine learning models were evaluated:
 
@@ -97,7 +111,7 @@ Five machine learning models were evaluated:
 | Explainable Boosting Machine | Interpretable model |
 | TabPFN v2 | Primary predictive model |
 
-### 3.3 Seven Experimental Settings
+### 4.3 Seven Experimental Settings
 
 | Experiment | Training | Testing |
 |---|---|---|
@@ -111,7 +125,7 @@ Five machine learning models were evaluated:
 
 These experiments evaluate within-population performance, direct cross-population transfer, and combined-population generalization.
 
-### 3.4 Calibration and Risk Intelligence
+### 4.4 Calibration and Risk Intelligence
 
 Probability reliability was assessed using:
 
@@ -142,7 +156,7 @@ The ORS uses the following severity weights:
 
 **Calibration Note:** This research performs calibration assessment rather than post-hoc probability recalibration. The original model probability outputs were retained for subsequent risk analysis based on the observed calibration performance.
 
-### 3.5 Explainability and Actionability
+### 4.5 Explainability and Actionability
 
 Explainability was conducted using:
 
@@ -155,7 +169,7 @@ Explainability was conducted using:
 
 Hypothetical lifestyle intervention simulations and personalized recommendation examples were also generated.
 
-### 3.6 Fairness and Statistical Validation
+### 4.6 Fairness and Statistical Validation
 
 The research includes:
 
@@ -166,7 +180,7 @@ The research includes:
 - Model ranking.
 - Cross-population generalization analysis.
 
-### 3.7 Feature Ablation
+### 4.7 Feature Ablation
 
 Three feature configurations were evaluated:
 
@@ -176,9 +190,9 @@ Three feature configurations were evaluated:
 
 This analysis investigates the contribution of anthropometric and lifestyle-related features to obesity prediction.
 
-## 4. Experimental Results
+## 5. Experimental Results
 
-### 4.1 Model Performance
+### 5.1 Model Performance
 
 TabPFN v2 achieved the strongest performance across all seven experimental settings.
 
@@ -192,7 +206,7 @@ TabPFN v2 achieved the strongest performance across all seven experimental setti
 | E6: Combined → Dhaka | 99.31% | 99.37% |
 | E7: Combined → Global | 99.05% | 98.89% |
 
-### 4.2 Cross-Population Generalization
+### 5.2 Cross-Population Generalization
 
 Direct cross-population evaluation showed performance degradation, particularly when models trained on Global data were evaluated on Dhaka samples.
 
@@ -209,7 +223,7 @@ For TabPFN v2:
 
 These findings highlight the importance of population-aware training and local validation.
 
-### 4.3 Calibration Results
+### 5.3 Calibration Results
 
 For TabPFN v2 in E3 Combined-to-Combined:
 
@@ -224,7 +238,7 @@ The mean obesity risk probability was 0.6590, compared with an observed overweig
 
 These results indicate close agreement between estimated probabilities and observed event frequencies in the evaluated setting.
 
-### 4.4 Risk Scoring
+### 5.4 Risk Scoring
 
 For E3 Combined-to-Combined, the ORS-based risk distribution was:
 
@@ -239,7 +253,7 @@ The framework also identified a small number of true normal-weight samples with 
 
 These are exploratory signals, not predictions of future clinical outcomes.
 
-### 4.5 Explainability Findings
+### 5.5 Explainability Findings
 
 SHAP and EBM analyses identified weight and height as the most influential features.
 
@@ -254,7 +268,7 @@ Other relevant features included:
 - Physical exercise
 - High-calorie food consumption
 
-### 4.6 Feature Ablation Results
+### 5.6 Feature Ablation Results
 
 | Feature Configuration | Macro F1 |
 |---|---:|
@@ -264,7 +278,7 @@ Other relevant features included:
 
 The findings demonstrate the strong contribution of anthropometric features while showing that lifestyle-related variables also retain predictive information.
 
-## 5. PACOR Framework
+## 6. PACOR Framework
 
 PACOR stands for **Population-Aware Calibration-Assessed Obesity Risk**.
 
@@ -285,7 +299,7 @@ The framework combines:
 
 The framework aims to extend conventional obesity classification toward population-aware and explainable obesity risk intelligence.
 
-## 6. Repository Structure
+## 7. Repository Structure
 
 ```text
 pacor-obesity-risk-prediction/
@@ -301,7 +315,7 @@ pacor-obesity-risk-prediction/
     └── 06_Ablation_and_PACOR_Validation.ipynb
 ```
 
-## 7. Jupyter Notebook Descriptions
+## 8. Jupyter Notebook Descriptions
 
 | Notebook | Research Stage |
 |---|---|
@@ -314,7 +328,7 @@ pacor-obesity-risk-prediction/
 
 Each notebook represents a sequential stage of the thesis research methodology.
 
-## 8. Technologies and Tools
+## 9. Technologies and Tools
 
 The research implementation uses:
 
@@ -332,7 +346,15 @@ The research implementation uses:
 - Seaborn
 - SciPy
 
-## 9. Execution Guide
+### Environment and Dependencies
+
+The research notebooks were developed and executed using Python in Google Colab.
+
+The implementation uses the libraries listed above for data processing, machine learning, statistical analysis, explainability, and visualization.
+
+Installation commands for additional dependencies are provided within the relevant notebooks.
+
+## 10. Execution Guide
 
 The notebooks were developed using Google Colab and Google Drive.
 
@@ -355,9 +377,36 @@ The notebooks were developed using Google Colab and Google Drive.
 
 **Important:** Later notebooks depend on intermediate datasets, predictions, saved models, and outputs generated by earlier notebooks. Running a notebook independently without its required inputs may not reproduce the corresponding results.
 
+Intermediate files are generated and used throughout the research workflow. These files must be available in the required Google Drive locations when executing the dependent notebooks.
+
 The raw datasets and intermediate experiment outputs are not included in this repository.
 
-## 10. Limitations and Ethical Considerations
+### TabPFN Authentication
+
+This research uses TabPFN v2 as the primary predictive model. Running the TabPFN component requires a personal API token from Prior Labs, along with acceptance of the applicable model license.
+
+To configure authentication:
+
+1. Create or sign in to a Prior Labs account.
+2. Accept the applicable TabPFN model license.
+3. Obtain a personal API token from the official Prior Labs account or API dashboard.
+4. Run the authentication cell in Notebook 02.
+5. Enter the token when prompted through the hidden input field.
+
+The token is stored temporarily in the current runtime environment and is not hard-coded into the notebook or included in the repository.
+
+After a Google Colab runtime reset, the token may need to be entered again.
+
+**Security Note:** Never share or upload personal API tokens, passwords, or authentication credentials to GitHub or other public platforms. Each user should obtain and use their own credentials.
+
+If no token is provided, TabPFN will be skipped when authentication is required, while the other supported models can still run.
+
+**Official Resources:**
+
+- Prior Labs: https://ux.priorlabs.ai
+- TabPFN GitHub: https://github.com/PriorLabs/TabPFN
+
+## 11. Limitations and Ethical Considerations
 
 - The datasets may not represent every demographic or geographical population.
 - The UCI Global dataset contains synthetic observations.
@@ -371,7 +420,7 @@ The raw datasets and intermediate experiment outputs are not included in this re
 
 **PACOR is an academic research framework, not a clinically validated diagnostic tool or a replacement for professional medical assessment.**
 
-## 11. Research Contributions
+## 12. Research Contributions
 
 The major contributions of this thesis include:
 
@@ -386,7 +435,7 @@ The major contributions of this thesis include:
 
 The research highlights the importance of population-aware validation and the integration of predictive performance, probability reliability, explainability, and actionable lifestyle information.
 
-## 12. References and Data Sources
+## 13. References and Data Sources
 
 1. UCI Machine Learning Repository. *Estimation of Obesity Levels Based on Eating Habits and Physical Condition.*
 
@@ -398,7 +447,7 @@ The research highlights the importance of population-aware validation and the in
 
 For the complete literature review, research background, methodology, and detailed discussion, refer to the final thesis report.
 
-## 13. Citation
+## 14. Citation
 
 For academic use or reference, please cite the thesis using its official bibliographic information once published.
 
