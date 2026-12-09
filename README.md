@@ -346,13 +346,36 @@ The research implementation uses:
 - Seaborn
 - SciPy
 
-### Environment and Dependencies
+### Tested Environment and Dependencies
 
 The research notebooks were developed and executed using Python in Google Colab.
 
-The implementation uses the libraries listed above for data processing, machine learning, statistical analysis, explainability, and visualization.
+The following environment was used for the TabPFN implementation:
 
-Installation commands for additional dependencies are provided within the relevant notebooks.
+| Component | Version |
+|---|---|
+| Python | 3.13.16 |
+| TabPFN Package | 7.1.1 |
+| TabPFN Model Checkpoint | V2_6 |
+| PyTorch | 2.14.1+cu130 |
+| NumPy | 2.4.6 |
+| Scikit-learn | 1.6.1 |
+| CUDA | 13.0 |
+
+**Reproducibility Settings:**
+
+- Random State: 42
+- TabPFN Checkpoint: V2_6
+
+### Installation
+
+Install the TabPFN package using:
+
+```bash
+pip install tabpfn==7.1.1
+```
+
+Additional dependencies are installed through the relevant notebook installation cells.
 
 ## 10. Execution Guide
 
@@ -408,15 +431,10 @@ If no token is provided, TabPFN will be skipped when authentication is required,
 
 ## 11. Limitations and Ethical Considerations
 
-- The datasets may not represent every demographic or geographical population.
-- The UCI Global dataset contains synthetic observations.
-- Population differences can affect cross-population model performance.
-- The research uses cross-sectional data and does not establish longitudinal obesity progression.
-- Hidden-risk and upward-risk outputs are exploratory model-derived signals.
-- SHAP and EBM explanations describe model behavior and do not establish causality.
-- Intervention simulations are hypothetical and do not demonstrate clinical effectiveness.
-- Personalized recommendations are research-oriented behavioral suggestions, not medical advice.
-- Fairness analysis does not constitute clinical fairness certification.
+- The datasets may not fully represent all demographic and geographical populations.
+- The study uses cross-sectional data and does not establish long-term obesity progression.
+- Hidden-risk detection and lifestyle intervention simulations are exploratory and require further validation.
+- The framework is designed for academic research purposes and is not a clinically validated diagnostic tool or a replacement for professional medical assessment.
 
 **PACOR is an academic research framework, not a clinically validated diagnostic tool or a replacement for professional medical assessment.**
 
